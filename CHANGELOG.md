@@ -21,6 +21,12 @@
 
 ## BUGFIXES -->
 
+# dimensionality_reduction dev
+
+## NEW FUNCTIONALITY
+
+* Added `methods/global_densmap` (`Global-DensMAP`) PaCMAP-initialized full-space densMAP with exact fuzzy-graph density and global distance polish, and registered it in `workflows/run_benchmark`.
+
 # dimensionality_reduction 0.2.0 2024-12-19
 
 ## NEW FUNCTIONALITY

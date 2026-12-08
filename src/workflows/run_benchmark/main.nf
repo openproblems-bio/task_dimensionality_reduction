@@ -14,6 +14,7 @@ methods = [
   // Real methods
   densmap,
   diffusion_map,
+  global_densmap,
   ivis,
   lmds,
   neuralee,
