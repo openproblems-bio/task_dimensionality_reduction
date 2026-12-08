@@ -66,6 +66,7 @@ dependencies:
   # Methods
   - name: methods/densmap
   - name: methods/diffusion_map
+  - name: methods/global_densmap
   - name: methods/ivis
   - name: methods/lmds
   - name: methods/neuralee

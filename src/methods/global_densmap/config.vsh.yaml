@@ -1,0 +1,70 @@
+# Base component API configuration
+__merge__: ../../api/comp_method.yaml
+
+# Component configuration
+name: "global_densmap"
+label: Global-DensMAP
+summary: "PaCMAP-initialized intrinsic-SVD densMAP with exact full-space fuzzy-graph density and global distance polish."
+description: |
+  Global-DensMAP combines the global topological layout of PaCMAP, the denoised local neighborhood
+  structure of intrinsic-rank SVD densMAP, and exact full-space local density & global distance
+  preservation via a lightweight differentiable polish. First, intrinsic-rank SVD (Horn parallel
+  analysis) and PaCMAP (PCA-initialized) construct an unscrambled global 2D initialization. Second,
+  densMAP is fitted on the denoised intrinsic-rank SVD subspace starting from the scaled PaCMAP
+  layout, achieving high cluster separability (NMI/ARI) and local neighborhood trustworthiness while
+  eliminating high-dimensional gene noise. Finally, an Adam polish jointly maximizes the exact
+  full-space UMAP fuzzy-simplicial-set local log-radius Pearson correlation (measured on the full
+  normalized expression matrix with periodic 2D fuzzy-graph refreshes) and stratified full-space
+  global pairwise Euclidean distance correlation, while an angular neighborhood fidelity term
+  preserves local rank ordering.
+references:
+  doi:
+    - 10.1038/s41587-020-00801-7
+  bibtex:
+    - |
+      @article{wang2021understanding,
+        title={Understanding How Dimension Reduction Tools Work: An Empirical Approach to Deciphering t-SNE, UMAP, TriMap, and PaCMAP for Data Visualization},
+        author={Wang, Yingfan and Huang, Haiyang and Rudin, Cynthia and Shaposhnik, Yaron},
+        journal={Journal of Machine Learning Research},
+        volume={22},
+        number={201},
+        pages={1--73},
+        year={2021}
+      }
+links:
+  repository: "https://github.com/zzhiwen168/sc-openbench"
+  documentation: "https://github.com/zzhiwen168/sc-openbench"
+info:
+  preferred_normalization: log_cp10k
+
+# Script configuration
+arguments:
+  - name: "--n_steps"
+    type: integer
+    default: 200
+    description: Number of gradient polish iterations.
+  - name: "--seed"
+    type: integer
+    default: 42
+    description: Random seed for reproducible embeddings.
+resources:
+  - type: python_script
+    path: script.py
+
+# Platform configuration
+engines:
+  - type: docker
+    image: openproblems/base_pytorch_nvidia:1
+    setup:
+      - type: python
+        packages:
+          - umap-learn
+          - pynndescent~=0.5.11
+          - pacmap
+          - scikit-learn
+          - scipy
+runners:
+  - type: executable
+  - type: nextflow
+    directives:
+      label: [hightime, midmem, midcpu]
